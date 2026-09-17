@@ -9,15 +9,44 @@ FlowMotion uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+---
+
+## [1.0.1] — 2026-09-17
+
+### Fixed
+
+- **Metal shaders failed to compile, making the package unusable in any app.** All four
+  `.metal` files annotated their value parameters with `[[buffer(n)]]`. That attribute is only
+  valid on pointer and reference types, and SwiftUI `[[stitchable]]` entry points take plain
+  values, so every shader was rejected:
+
+  ```
+  error: type 'float2' (vector of 2 'float' values) is not valid for attribute 'buffer'
+  ```
+
+  `swift build` does not compile Metal sources, which is why this was not caught before 1.0.0
+  was tagged — the failure only appears when the package is built into an app target. The
+  attributes are removed; parameter order and types were already correct, so no call sites
+  change.
+
+### Added
+
+- `Demo/` — a SwiftUI app exercising the spring presets, `flowShimmer`, and `flowPulse`,
+  generated with XcodeGen and referencing the package by local path. Building it is what
+  compiles the Metal shaders, so this class of error cannot pass unnoticed again.
+- README GIF recorded from that app.
+
+> **1.0.0 should not be used.** It is the first tag, and it cannot be built into an app.
+
+---
+
+## [0.1.0] — 2026-05-20
+
 ### Planned
 - Metal-backed `MetalRenderer` conformance
 - `MotionTimeline` keyframe mode
 - `FlowScrollView` with spring-driven content reactions
 - visionOS spatial transitions
-
----
-
-## [0.1.0] — 2026-05-20
 
 ### Added
 
