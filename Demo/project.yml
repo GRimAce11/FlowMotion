@@ -1,0 +1,30 @@
+name: FlowMotionDemo
+options:
+  bundleIdPrefix: com.grimace11
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  FlowMotion:
+    path: ..
+targets:
+  FlowMotionDemo:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    dependencies:
+      - package: FlowMotion
+        product: FlowMotion
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: FlowMotion
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grimace11.FlowMotionDemo
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"

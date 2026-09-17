@@ -4,11 +4,11 @@ using namespace metal;
 
 [[ stitchable ]] float2 flowRipple(
     float2 position,
-    float2 origin     [[buffer(0)]],   // ripple center in view pixels
-    float  time       [[buffer(1)]],   // elapsed time (seconds)
-    float  amplitude  [[buffer(2)]],   // max pixel displacement
-    float  frequency  [[buffer(3)]],   // spatial frequency
-    float  decay      [[buffer(4)]]    // distance-based falloff
+    float2 origin,   // ripple center in view pixels
+    float  time,   // elapsed time (seconds)
+    float  amplitude,   // max pixel displacement
+    float  frequency,   // spatial frequency
+    float  decay    // distance-based falloff
 ) {
     float2 d    = position - origin;
     float  dist = length(d);

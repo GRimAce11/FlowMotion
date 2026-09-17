@@ -14,13 +14,13 @@ static float blobInfluence(float2 pos, float cx, float cy, float radius) {
 [[ stitchable ]] half4 flowMetaball(
     float2 position,
     half4 currentColor,
-    float2 viewSize           [[buffer(0)]],
-    device const float *blobs [[buffer(1)]],  // 32 floats: 8×(cx,cy,r,active)
-    float blobCount           [[buffer(2)]],
-    float threshold           [[buffer(3)]],
-    float softness            [[buffer(4)]],
-    float4 colorA             [[buffer(5)]],
-    float4 colorB             [[buffer(6)]]
+    float2 viewSize,
+    device const float *blobs,  // 32 floats: 8×(cx,cy,r,active)
+    float blobCount,
+    float threshold,
+    float softness,
+    float4 colorA,
+    float4 colorB
 ) {
     float field = 0.0;
     int count = min(int(blobCount), 8);
@@ -46,12 +46,12 @@ static float blobInfluence(float2 pos, float cx, float cy, float radius) {
 [[ stitchable ]] half4 flowMetaballLow(
     float2 position,
     half4 currentColor,
-    float2 viewSize           [[buffer(0)]],
-    device const float *blobs [[buffer(1)]],
-    float blobCount           [[buffer(2)]],
-    float threshold           [[buffer(3)]],
-    float4 colorA             [[buffer(4)]],
-    float4 colorB             [[buffer(5)]]
+    float2 viewSize,
+    device const float *blobs,
+    float blobCount,
+    float threshold,
+    float4 colorA,
+    float4 colorB
 ) {
     float field = 0.0;
     int count = min(int(blobCount), 4);  // max 4 blobs in low-quality mode

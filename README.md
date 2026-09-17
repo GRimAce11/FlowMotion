@@ -8,6 +8,12 @@ FlowMotion is a Swift Package Manager library that delivers cinematic, physics-a
 "FlowMotion is to SwiftUI what Framer Motion is to React."
 ```
 
+<p align="center">
+  <img src=".github/media/flowmotion.gif" alt="Five spring presets travelling the same distance with different physics, plus flowShimmer and flowPulse" width="560" />
+</p>
+
+<p align="center"><em>Recorded from the app in <a href="Demo/">Demo/</a> — five spring presets covering the same distance at the same instant, then <code>flowShimmer</code> and <code>flowPulse</code>.</em></p>
+
 ---
 
 ## Features at a glance
