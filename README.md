@@ -393,6 +393,12 @@ All transitions check `UIAccessibility.isReduceMotionEnabled` when `MotionConfig
 
 ---
 
+## Support
+
+If this project saves you time, you can support its upkeep.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/chethannayak)
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
